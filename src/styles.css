@@ -1,0 +1,297 @@
+/* ==========================================================================
+   K&M — ملف الستايل الوحيد للتطبيق
+   مبني على نفس تصميم المعاينة اللي كريم وافق عليه (نفس الألوان والكروت)
+   وزيادة عليه: حالات التفاعل، النوافذ، وشاشة الموبايل
+   ========================================================================== */
+
+/* ---------- إعادة ضبط أساسية ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+html,body{background:#F4F6FB}
+body{font-family:'Noto Sans Arabic',system-ui,sans-serif;color:#0F172A;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+b,strong{font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:#C7D2FE}
+.ico{width:18px;height:18px;flex:0 0 auto}
+
+/* ---------- الهيكل العام ---------- */
+.wrap{width:100%;height:100vh;display:flex;overflow:hidden;background:#F4F6FB}
+
+/* ---------- الشريط الجانبي ---------- */
+.sidebar{width:256px;flex:0 0 256px;background:radial-gradient(120% 90% at 70% 0%,#1B2A5B 0%,#0B1220 62%);color:#E7EBF5;padding:20px 14px;display:flex;flex-direction:column}
+.brand{display:flex;gap:11px;align-items:center;padding:4px 8px 18px}
+.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#6366F1,#22D3EE);display:grid;place-items:center;box-shadow:0 10px 24px -10px #6366F1}
+.brand-name{font-family:'Noto Kufi Arabic';font-weight:700;font-size:16px;line-height:1.3}
+.brand-mono{font-family:'Noto Kufi Arabic';font-weight:700;font-size:12.5px;color:#fff;letter-spacing:-.2px;direction:ltr}
+.brand-sub{font-size:9.5px;color:#8B97B4;letter-spacing:.05em;direction:ltr;text-align:right}
+.nav-label{font-size:10px;color:#6C7899;padding:14px 12px 8px;letter-spacing:.08em}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:#AEB8D0;font-size:13.5px;margin-bottom:3px;width:100%;text-align:start;transition:background .15s,color .15s}
+.nav-item:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav-item .ico{width:18px;height:18px;flex:0 0 18px;opacity:.85}
+.nav-item.active{background:linear-gradient(90deg,rgba(99,102,241,.32),rgba(99,102,241,.06));color:#fff;box-shadow:inset 0 0 0 1px rgba(129,140,248,.32)}
+.nav-item .cnt{margin-inline-start:auto;background:#EF4444;color:#fff;font-size:10px;border-radius:999px;padding:1px 6px}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:14px;display:flex;align-items:center;gap:10px}
+.side-foot .nm{font-size:12.5px;font-weight:600}
+.side-foot .rl{font-size:10.5px;color:#8B97B4}
+.side-foot .out{margin-inline-start:auto;color:#8B97B4;font-size:11px;border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 8px}
+.side-foot .out:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+
+/* ---------- المساحة الرئيسية ---------- */
+.main{flex:1;padding:22px 26px 26px;display:flex;flex-direction:column;gap:16px;min-width:0;overflow-y:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-family:'Noto Kufi Arabic';font-size:21px;font-weight:700;letter-spacing:-.2px}
+.sub{font-size:12.5px;color:#6B7280;margin-top:5px}
+.tools{display:flex;align-items:center;gap:10px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E7EBF3;border-radius:12px;padding:9px 12px;width:250px;color:#94A3B8;font-size:12.5px}
+.search input{border:0;outline:0;background:none;width:100%;color:#0F172A}
+.search input::placeholder{color:#94A3B8}
+.search svg{width:16px;height:16px;flex:0 0 16px}
+.iconbtn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid #E7EBF3;display:grid;place-items:center;color:#475569;position:relative}
+.iconbtn:hover{border-color:#C7D2FE;color:#4F46E5}
+.iconbtn .bdg{position:absolute;top:6px;right:6px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:#EF4444;color:#fff;font-size:9px;display:grid;place-items:center;border:1.5px solid #fff}
+
+.card{background:#fff;border:1px solid #EAEEF6;border-radius:18px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 30px -22px rgba(15,23,42,.35)}
+.pad{padding:16px 18px}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px 0;gap:10px}
+.card-title{font-size:14px;font-weight:700}
+.card-note{font-size:11px;color:#8A94A6}
+.link{font-size:11.5px;color:#4F46E5;font-weight:600}
+
+/* ---------- مؤشرات ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{padding:15px 16px}
+.kpi .lbl{font-size:11.5px;color:#6B7280;display:flex;align-items:center;gap:6px}
+.kpi .val{font-family:'Noto Kufi Arabic';font-size:26px;font-weight:700;margin-top:8px;display:flex;align-items:baseline;gap:6px}
+.kpi .val small{font-size:11px;font-weight:500;color:#8A94A6;font-family:'Noto Sans Arabic'}
+.kpi .foot{font-size:11px;color:#8A94A6;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;border-radius:999px;padding:3px 8px;font-weight:600}
+.chip.up{background:#ECFDF5;color:#059669}
+.chip.dn{background:#FEF2F2;color:#DC2626}
+.chip.n{background:#F3F4F6;color:#4B5563}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}
+
+/* ---------- أعمدة ---------- */
+.cols{display:grid;grid-template-columns:1fr 372px;gap:16px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* ---------- الأفاتارات ---------- */
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;position:relative;flex:0 0 auto}
+.av .st{position:absolute;bottom:-1px;left:-1px;width:11px;height:11px;border-radius:50%;border:2px solid #fff}
+.av-sm{width:28px;height:28px;font-size:11px}
+.avrow{display:flex;align-items:center}
+.avrow .av{margin-inline-start:-8px;border:2px solid #fff;box-shadow:0 0 0 1px #E9EDF5}
+.avrow .av:first-child{margin-inline-start:0}
+.avrow .more{margin-inline-start:-8px;width:36px;height:36px;border-radius:50%;background:#EEF1F8;color:#475569;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+
+/* ---------- صفوف ---------- */
+.row{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px dashed #EEF1F7}
+.row:last-child{border-bottom:0;padding-bottom:2px}
+.row .nm{font-size:12.5px;font-weight:600}
+.row .sm{font-size:10.5px;color:#8A94A6}
+.grow{flex:1;min-width:0}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- أشرطة ---------- */
+.bar{height:6px;border-radius:999px;background:#EEF1F8;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6366F1,#22D3EE);transition:width .5s ease}
+
+/* ---------- التايم لاين ---------- */
+.tl{position:relative;padding-inline-start:16px}
+.tl:before{content:"";position:absolute;inset-inline-start:4px;top:6px;bottom:6px;width:1.5px;background:#EAEEF6}
+.tl .it{position:relative;padding:0 0 14px 0}
+.tl .it:before{content:"";position:absolute;inset-inline-start:-16px;top:5px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #C7D2FE}
+.tl .it.done:before{background:#6366F1;border-color:#6366F1}
+.tl .t{font-size:11.5px;color:#0F172A;line-height:1.55}
+.tl .tm{font-size:10px;color:#98A2B3;margin-top:3px}
+
+/* ---------- شارت الأعمدة ---------- */
+.chart{display:flex;align-items:flex-end;gap:12px;height:132px;padding:6px 4px 0}
+.chart .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.chart .b i{width:100%;border-radius:8px 8px 4px 4px;background:#E8ECF6;min-height:4px;transition:height .5s ease}
+.chart .b.today i{background:linear-gradient(180deg,#6366F1,#8B5CF6)}
+.chart .b span{font-size:10px;color:#98A2B3}
+.chart .b b{font-size:10px;color:#475569}
+
+/* ---------- مخطط المقر (المقر الافتراضي) ---------- */
+.plan{position:relative;border-radius:18px;border:1px solid #E7EBF3;padding:16px;
+background:linear-gradient(#EEF1F7 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#EEF1F7 1px,transparent 1px) 0 0/34px 34px,#FBFCFE;height:100%}
+.rooms{display:grid;grid-template-columns:1.35fr 1fr 1fr .95fr;grid-template-rows:1fr 1fr;
+grid-template-areas:"dev design design manager" "mkt mkt meet break";gap:12px;height:100%}
+.room{position:relative;background:rgba(255,255,255,.92);border:1.5px solid #E3E8F1;border-radius:15px;padding:16px 10px 10px;display:flex;flex-direction:column;justify-content:center}
+.room-label{position:absolute;top:-10px;inset-inline-start:14px;background:#fff;border:1px solid #E3E8F1;border-radius:999px;padding:2px 10px;font-size:10.5px;color:#4B5563;font-weight:700;display:flex;gap:5px;align-items:center}
+.room-label em{font-style:normal;color:#98A2B3;font-size:9px;font-weight:500;direction:ltr}
+.desks{display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center}
+.desk{width:116px;background:#fff;border:1px solid #E8ECF4;border-radius:13px;padding:11px 7px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 6px -3px rgba(15,23,42,.18);transition:transform .15s,box-shadow .15s}
+.desk:hover{transform:translateY(-2px)}
+.desk .nm{font-size:11px;font-weight:700;text-align:center;line-height:1.2}
+.desk .tk{font-size:9px;color:#64748B;background:#F4F6FB;border-radius:6px;padding:2px 6px;max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-foot{font-size:9.5px;color:#A5AEC0;text-align:center;margin-top:9px}
+.desk.sel{box-shadow:0 0 0 2px #6366F1,0 10px 22px -12px #6366F1}
+.plan-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pchip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #E7EBF3;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:600;color:#334155}
+.meet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%}
+.table{width:150px;height:78px;border-radius:14px;background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border:1.5px dashed #C7D2FE;display:grid;place-items:center;font-size:10.5px;color:#4F46E5;font-weight:700;text-align:center;line-height:1.5}
+
+/* ---------- كارت الموظف ---------- */
+.emp-head{display:flex;gap:12px;align-items:center}
+.emp-head .av{width:52px;height:52px;font-size:18px}
+.emp-name{font-family:'Noto Kufi Arabic';font-size:15px;font-weight:700}
+.emp-role{font-size:11px;color:#6B7280;margin-top:3px}
+.emp-role em{font-style:normal;color:#98A2B3;font-size:10px;direction:ltr;display:inline-block}
+.taskbox{background:#F7F8FD;border:1px solid #E9ECF6;border-radius:14px;padding:12px 13px;margin-top:14px}
+.taskbox .k{font-size:10px;color:#8A94A6}
+.taskbox .v{font-size:13px;font-weight:700;margin-top:5px}
+.btns{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;text-align:center;border-radius:11px;padding:10px 8px;font-size:12px;font-weight:700;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.p{background:linear-gradient(135deg,#4F46E5,#6366F1);color:#fff;box-shadow:0 10px 20px -12px #4F46E5}
+.btn.g{background:#fff;border:1px solid #E3E8F1;color:#334155}
+.btn.g:hover{border-color:#C7D2FE;color:#4F46E5}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.stat{background:#FBFCFE;border:1px solid #EEF1F7;border-radius:12px;padding:9px 10px}
+.stat .k{font-size:10px;color:#8A94A6}
+.stat .v{font-size:14px;font-weight:700;margin-top:3px;font-family:'Noto Kufi Arabic'}
+
+/* ---------- جدول الفريق ---------- */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.tbl th{font-size:10.5px;color:#8A94A6;font-weight:600;text-align:start;padding:10px 12px;background:#FAFBFE;border-bottom:1px solid #EEF1F7;white-space:nowrap}
+.tbl th:first-child{border-start-start-radius:12px}
+.tbl th:last-child{border-start-end-radius:12px}
+.tbl td{padding:6px 12px;border-bottom:1px solid #F3F5FA;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:#FCFDFF}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{background:#fff;border:1px solid #E7EBF3;border-radius:999px;padding:7px 13px;font-size:11.5px;color:#475569;font-weight:600;display:flex;align-items:center;gap:6px}
+.fchip.on{background:#0F172A;border-color:#0F172A;color:#fff}
+.mini{font-size:10px;color:#8A94A6}
+.wk{width:96px;height:6px;border-radius:999px;background:#EEF1F8;overflow:hidden}
+.wk > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#10B981,#34D399);transition:width .5s ease}
+
+/* ---------- بورد المهام ---------- */
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+.kcol{background:#F7F8FC;border:1px solid #EDF0F7;border-radius:16px;padding:11px;display:flex;flex-direction:column;gap:9px;min-height:520px;transition:background .15s,box-shadow .15s}
+.kcol.over{background:#EEF2FF;box-shadow:inset 0 0 0 2px #C7D2FE}
+.khead{display:flex;align-items:center;justify-content:space-between;padding:0 2px 4px}
+.khead .t{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.khead .c{font-size:10.5px;color:#8A94A6;background:#fff;border:1px solid #E7EBF3;border-radius:999px;padding:1px 7px}
+.tcard{background:#fff;border:1px solid #EAEEF6;border-radius:13px;padding:9px 11px;box-shadow:0 1px 2px rgba(15,23,42,.05);cursor:grab;transition:box-shadow .15s,transform .1s}
+.tcard:hover{box-shadow:0 8px 20px -12px rgba(15,23,42,.4)}
+.tcard:active{cursor:grabbing;transform:scale(.995)}
+.tcard.dragging{opacity:.5}
+.tcard .tt{font-size:12px;font-weight:700;line-height:1.45}
+.tcard .meta{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:6px}
+.tcard .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:9.5px;border-radius:6px;padding:2px 6px;font-weight:600}
+.tag.hi{background:#FEF2F2;color:#DC2626}
+.tag.mid{background:#FFFBEB;color:#B45309}
+.tag.lo{background:#F1F5F9;color:#475569}
+.tag.pr{background:#EEF2FF;color:#4F46E5}
+.due{font-size:10px;color:#8A94A6;display:flex;align-items:center;gap:4px}
+.due.late{color:#DC2626}
+.donecard{background:#fff;border:1px solid #EAEEF6;border-radius:13px;padding:9px 11px;opacity:.92}
+.donecard .tt{font-size:11.5px;font-weight:600;color:#334155;text-decoration:line-through;text-decoration-color:#CBD5E1}
+.newbtn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#4F46E5,#6366F1);color:#fff;border-radius:12px;padding:10px 15px;font-size:12px;font-weight:700;box-shadow:0 12px 24px -14px #4F46E5}
+.newbtn:hover{opacity:.92}
+.mvbtns{display:flex;gap:4px;margin-top:8px}
+.mv{width:24px;height:24px;border-radius:7px;background:#F4F6FB;border:1px solid #E7EBF3;color:#475569;display:grid;place-items:center;font-size:12px;font-weight:700}
+.mv:hover{background:#EEF2FF;border-color:#C7D2FE;color:#4F46E5}
+.mv:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---------- دونات ---------- */
+.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative}
+.donut:after{content:"";position:absolute;inset:15px;background:#fff;border-radius:50%}
+.donut .in{position:relative;z-index:2;text-align:center}
+.donut .in b{font-family:'Noto Kufi Arabic';font-size:26px;display:block}
+.donut .in span{font-size:10px;color:#8A94A6}
+.row.lg{padding:14px 0}
+.row.lg:last-child{padding-bottom:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10.5px;color:#64748B}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-inline-end:5px}
+
+/* ---------- المكتب (SVG) ---------- */
+.officeroom{padding:0;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(120% 90% at 50% 0%,#F8FAFE 0%,#E9EFF9 100%)}
+.office{width:100%;height:100%;display:block}
+.pname{font-family:'Noto Sans Arabic';font-size:9px;font-weight:700;fill:#334155;stroke:#fff;stroke-width:2.6;paint-order:stroke}
+.pnote{font-family:'Noto Sans Arabic';font-size:8px;font-weight:600;fill:#8A94A6;stroke:#fff;stroke-width:2.4;paint-order:stroke}
+.zlabel{font-family:'Noto Sans Arabic';font-size:9.5px;font-weight:700;fill:#A3AEC2;stroke:#fff;stroke-width:2.8;paint-order:stroke}
+.wallsign{font-family:'Noto Kufi Arabic';font-size:15px;font-weight:700;fill:#fff;opacity:.8;letter-spacing:.6px}
+.bname{font-family:'Noto Sans Arabic';font-size:10px;font-weight:700;fill:#0F172A}
+.btask{font-family:'Noto Sans Arabic';font-size:8.5px;fill:#64748B}
+.person{cursor:pointer;transition:transform 1.15s cubic-bezier(.34,1.06,.6,1)}
+.person .body{transition:filter .15s}
+.person:hover .body{filter:brightness(1.06)}
+.movegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.movechip{border:1px solid #E3E8F1;border-radius:11px;padding:9px 8px;text-align:center;font-size:11.5px;font-weight:600;color:#475569;background:#fff}
+.movechip:hover{border-color:#C7D2FE;color:#4F46E5}
+.movechip.on{border-color:#4F46E5;background:#EEF2FF;color:#4F46E5;box-shadow:inset 0 0 0 1px #C7D2FE}
+.movechip:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:10.5px;color:#8A94A6;margin-top:12px;line-height:1.65;background:#F8FAFF;border:1px solid #E9EDF9;border-radius:10px;padding:8px 10px}
+
+/* ---------- شاشة الدخول ---------- */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;
+ background:radial-gradient(120% 90% at 70% 0%,#1B2A5B 0%,#0B1220 62%)}
+.login-card{width:100%;max-width:400px;background:#fff;border-radius:22px;padding:26px 24px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.login-brand{display:flex;align-items:center;gap:11px;margin-bottom:20px}
+.login-title{font-family:'Noto Kufi Arabic';font-size:17px;font-weight:700;margin-bottom:4px}
+.login-sub{font-size:12px;color:#6B7280;margin-bottom:18px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-bottom:6px}
+.field input{width:100%;border:1px solid #E3E8F1;border-radius:12px;padding:11px 12px;font-size:13px;outline:0;background:#FBFCFE}
+.field input:focus{border-color:#6366F1;background:#fff;box-shadow:0 0 0 3px #EEF2FF}
+.err{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;font-size:11.5px;border-radius:10px;padding:9px 11px;margin-bottom:12px}
+.login-foot{font-size:10.5px;color:#98A2B3;text-align:center;margin-top:14px;line-height:1.7}
+
+/* ---------- نافذة (Modal) ---------- */
+.overlay{position:fixed;inset:0;background:rgba(11,18,32,.45);display:grid;place-items:center;padding:18px;z-index:60}
+.modal{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);max-height:92vh;overflow:auto}
+.modal h3{font-family:'Noto Kufi Arabic';font-size:15px;margin-bottom:14px}
+.modal .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal select,.modal input{width:100%;border:1px solid #E3E8F1;border-radius:11px;padding:10px 11px;font-size:12.5px;outline:0;background:#FBFCFE}
+.modal select:focus,.modal input:focus{border-color:#6366F1;background:#fff}
+.credbox{background:#F7F8FD;border:1px dashed #C7D2FE;border-radius:12px;padding:12px;margin-top:12px;font-size:12px;line-height:1.9;direction:ltr;text-align:left;font-family:ui-monospace,monospace}
+
+/* ---------- توست ---------- */
+.toast{position:fixed;inset-inline-start:50%;transform:translateX(-50%);bottom:26px;background:#0F172A;color:#fff;padding:11px 18px;border-radius:12px;font-size:12.5px;z-index:90;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);display:flex;align-items:center;gap:8px}
+.toast.err{background:#B91C1C}
+
+/* ---------- شريط سفلي للموبايل ---------- */
+.mobilenav{display:none}
+
+/* ==========================================================================
+   الموبايل: كل حاجة تتحول لعمود واحد (القاعدة اللي كريم طالبها عند 786px)
+   ========================================================================== */
+@media (max-width: 1100px){
+  .cols{grid-template-columns:1fr}
+  .kb{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: 786px){
+  .wrap{height:auto;min-height:100vh}
+  .sidebar{display:none}
+  .main{padding:16px 14px 92px;gap:12px}
+  h1{font-size:18px}
+  .sub{font-size:11.5px}
+  .search{display:none}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi .val{font-size:22px}
+  .kb{grid-template-columns:1fr;gap:12px}
+  .kcol{min-height:auto}
+  .rooms{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-template-areas:"dev design" "mkt manager" "meet break"}
+  .plan{height:auto}
+  .desk{width:calc(50% - 6px)}
+  .tbl th:nth-child(4),.tbl td:nth-child(4){display:none}
+  .officeroom{min-height:320px}
+  .mobilenav{display:flex;position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid #EAEEF6;
+    justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:50}
+  .mobilenav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#94A3B8;padding:4px 6px;border-radius:10px}
+  .mobilenav button.on{color:#4F46E5;background:#EEF2FF}
+  .mobilenav .ico{width:19px;height:19px}
+}
+@media (max-width: 420px){
+  .rooms{grid-template-columns:1fr;grid-template-areas:"dev" "design" "mkt" "manager" "meet" "break"}
+  .desk{width:100%}
+}

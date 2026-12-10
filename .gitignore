@@ -1,0 +1,10 @@
+# مكتبات ومخرجات البناء
+node_modules
+dist
+.vercel
+
+# ملفات النظام والمحرر
+.DS_Store
+*.log
+.env
+.env.local
