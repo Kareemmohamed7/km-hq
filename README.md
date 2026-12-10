@@ -80,3 +80,18 @@ db/                 سكيما وبيانات البداية
 ---
 
 بُني بواسطة Instinct لـ K&M · 2026
+
+## واجهة انستنكت (API)
+
+المفتاح بيتحفظ في جدول `kmhq.agent_tokens` كـ hash بس (SHA-256)، ومش بيتعرض في الموقع.
+
+القاعدة: `https://miaqhxmgclxiomurxomo.supabase.co/rest/v1/rpc`
+الهيدرز: `Content-Type: application/json`, `apikey: <publishable key>`, `Authorization: Bearer <publishable key>`
+والمفتاح نفسه بيتبعت في البودي في `p_key`.
+
+- `km_agent_push` — سؤال/قرار مستني رد كريم: `p_title`, `p_context`, `p_kind` (text|choice), `p_options`.
+- `km_agent_task` — مهمة جديدة لانستنكت (`p_title`, `p_status`, `p_progress`, `p_project`, `p_priority`)، أو تحديث مهمة موجودة (`p_task_id` بس مع الحالة والتقدم).
+- `km_agent_inbox` — قراءة الأسئلة المفتوحة + اللي اتجاوبت + مهام انستنكت + حالته.
+- `km_agent_status` — حالة انستنكت: `working` / `break` / `out` / `leave`.
+
+لعمل مفتاح جديد: `select kmhq.agent_token_new('label');` ويرجّع المفتاح مرة واحدة، والقديم يتمسح من `kmhq.agent_tokens`.
