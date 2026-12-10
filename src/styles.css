@@ -109,7 +109,8 @@ h1{font-family:'Noto Kufi Arabic';font-size:21px;font-weight:700;letter-spacing:
 /* ---------- شارت الأعمدة ---------- */
 .chart{display:flex;align-items:flex-end;gap:12px;height:132px;padding:6px 4px 0}
 .chart .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
-.chart .b i{width:100%;border-radius:8px 8px 4px 4px;background:#E8ECF6;min-height:4px;transition:height .5s ease}
+.chart .b .track{width:100%;height:96px;display:flex;align-items:flex-end}
+.chart .b i{width:100%;border-radius:8px 8px 4px 4px;background:#E8ECF6;min-height:5px;transition:height .5s ease}
 .chart .b.today i{background:linear-gradient(180deg,#6366F1,#8B5CF6)}
 .chart .b span{font-size:10px;color:#98A2B3}
 .chart .b b{font-size:10px;color:#475569}

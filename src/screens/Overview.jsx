@@ -85,7 +85,9 @@ export default function Overview({ go }) {
                 return (
                   <div key={d.key} className={`b ${d.isToday ? 'today' : ''}`}>
                     <b>{v || ''}</b>
-                    <i style={{ height: `${Math.max(6, (v / maxDay) * 100)}%` }} />
+                    <div className="track">
+                      <i style={{ height: `${Math.max(5, (v / maxDay) * 100)}%` }} />
+                    </div>
                     <span>{d.isToday ? 'النهاردة' : d.label}</span>
                   </div>
                 )
