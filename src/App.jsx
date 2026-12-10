@@ -9,6 +9,7 @@ import { fmtDate } from './format.js'
 
 import Login from './screens/Login.jsx'
 import Overview from './screens/Overview.jsx'
+import Inbox from './screens/Inbox.jsx'
 import HQ from './screens/HQ.jsx'
 import Office from './screens/Office.jsx'
 import Team from './screens/Team.jsx'
@@ -32,7 +33,7 @@ function Loading() {
 
 /* ---------------- الراوتر ---------------- */
 function Router() {
-  const { token, me, loading, toast, employees, statusCount, colCount } = useStore()
+  const { token, me, loading, toast, employees, statusCount, colCount, waiting = [] } = useStore()
   const [screen, setScreen] = React.useState('overview')
 
   // لسه بيدخل؟
@@ -45,6 +46,7 @@ function Router() {
       title: 'نظرة عامة',
       sub: todayLine(`${statusCount.working} شغالين من ${employees.length} موظف`),
     },
+    inbox: { title: 'منتظر ردك', sub: waiting.length ? `${waiting.length} سؤال من انستنكت مستني ردك` : 'مفيش حاجة مستنية ردك' },
     hq: { title: 'المقر الافتراضي', sub: `${employees.length} موظف · دوس على أي حد تشوف حالته وتحرّكه` },
     office: { title: 'المكتب بشخصيات', sub: 'كل شخصية بتتحرك لوحدها مع حالة الموظف الحقيقية' },
     team: { title: 'الفريق', sub: `${employees.length} موظف · ${statusCount.working} شغالين دلوقتي` },
@@ -56,6 +58,7 @@ function Router() {
   return (
     <Shell screen={screen} go={setScreen} title={meta.title} sub={meta.sub}>
       {screen === 'overview' && <Overview go={setScreen} />}
+      {screen === 'inbox' && <Inbox />}
       {screen === 'hq' && <HQ />}
       {screen === 'office' && <Office />}
       {screen === 'team' && <Team />}

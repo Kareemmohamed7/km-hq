@@ -79,6 +79,9 @@ export const api = {
   state: (token) => rpc('km_state', { p_token: token }),
   setStatus: (token, employeeId, status, room = null) =>
     rpc('km_set_status', { p_token: token, p_employee: employeeId, p_status: status, p_room: room }),
+  // رد كريم على سؤال مستني (من شاشة منتظر ردك)
+  answerWaiting: (token, id, answer) =>
+    rpc('km_answer_waiting', { p_token: token, p_id: id, p_answer: answer }),
   createTask: (token, task) =>
     rpc('km_create_task', {
       p_token: token,

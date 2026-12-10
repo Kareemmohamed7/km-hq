@@ -55,7 +55,8 @@ const SLOTS = {
 
 // الموظف فين؟ (الغرفة + القسم لو قاعد على مكتبه)
 function zoneOf(emp) {
-  if (emp.room === 'desk') return `desk_${emp.dept === 'ops' ? 'ops' : emp.dept}`
+  // انستنكت بيقعد جنب كريم في مكتب المدير
+  if (emp.room === 'desk') return emp.dept === 'ai' ? 'desk_ops' : `desk_${emp.dept === 'ops' ? 'ops' : emp.dept}`
   if (emp.room === 'meet') return 'meet'
   if (emp.room === 'break') return 'break'
   return 'out'

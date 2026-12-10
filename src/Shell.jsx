@@ -9,6 +9,7 @@ import { fmtDate } from './format.js'
 // قائمة الشاشات (الترتيب هو اللي بيظهر في الشريط)
 export const NAV = [
   { key: 'overview', label: 'نظرة عامة', icon: 'grid' },
+  { key: 'inbox', label: 'منتظر ردك', icon: 'msg' },
   { key: 'hq', label: 'المقر الافتراضي', icon: 'bld' },
   { key: 'office', label: 'المكتب بشخصيات', icon: 'person' },
   { key: 'team', label: 'الفريق', icon: 'users' },
@@ -33,14 +34,16 @@ export function Brand() {
 
 /* ---------------- الشريط الجانبي ---------------- */
 function Sidebar({ screen, go }) {
-  const { me, actions, colCount } = useStore()
+  const { me, actions, colCount, waiting, isOwner } = useStore()
   const openTasks = colCount.todo + colCount.doing + colCount.review
+  // شاشة "منتظر ردك" لصاحب الشركة بس
+  const items = NAV.filter((n) => n.key !== 'inbox' || isOwner)
 
   return (
     <aside className="sidebar">
       <Brand />
       <div className="nav-label">الشغل اليومي</div>
-      {NAV.map((item) => (
+      {items.map((item) => (
         <button
           key={item.key}
           className={`nav-item ${screen === item.key ? 'active' : ''}`}
@@ -49,6 +52,7 @@ function Sidebar({ screen, go }) {
           <Icon name={item.icon} />
           <span>{item.label}</span>
           {item.key === 'tasks' && openTasks > 0 && <span className="cnt">{openTasks}</span>}
+          {item.key === 'inbox' && waiting.length > 0 && <span className="cnt">{waiting.length}</span>}
         </button>
       ))}
 
@@ -112,12 +116,20 @@ function Topbar({ title, sub }) {
 
 /* ---------------- شريط الموبايل ---------------- */
 function MobileNav({ screen, go }) {
-  const items = NAV.filter((n) => ['overview', 'hq', 'tasks', 'team', 'progress'].includes(n.key))
+  const { waiting, isOwner } = useStore()
+  // على الموبايل: أهم 5 شاشات، و"منتظر ردك" واحدة منهم
+  const keys = ['overview', 'inbox', 'tasks', 'team', 'hq']
+  const items = NAV.filter((n) => keys.includes(n.key) && (n.key !== 'inbox' || isOwner))
   return (
     <nav className="mobilenav">
       {items.map((item) => (
         <button key={item.key} className={screen === item.key ? 'on' : ''} onClick={() => go(item.key)}>
-          <Icon name={item.icon} />
+          <span style={{ position: 'relative', display: 'inline-flex' }}>
+            <Icon name={item.icon} />
+            {item.key === 'inbox' && waiting.length > 0 && (
+              <span className="mbadge">{waiting.length}</span>
+            )}
+          </span>
           <span>{item.label.split(' ')[0]}</span>
         </button>
       ))}

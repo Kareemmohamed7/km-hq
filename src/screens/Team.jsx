@@ -144,7 +144,10 @@ export default function Team() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                         <Avatar emp={e} small />
                         <div>
-                          <div className="nm">{e.name_ar}</div>
+                          <div className="nm">
+                            {e.name_ar}
+                            {e.is_agent && <span className="chip n" style={{ marginInlineStart: 6, fontSize: 9 }}>مساعد كريم</span>}
+                          </div>
                           <div className="mini">{e.role_ar} · {DEPT[e.dept]?.label}</div>
                         </div>
                       </div>

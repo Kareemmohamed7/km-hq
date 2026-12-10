@@ -53,6 +53,8 @@ export default function HQ() {
   // توزيع الموظفين على القاعات حسب القسم والمكان
   const atDesk = (dept) => employees.filter((e) => e.dept === dept && e.room === 'desk')
   const inRoom = (room) => employees.filter((e) => e.room === room)
+  // مكتب المدير: كريم + انستنكت (مساعده)
+  const managerDesks = employees.filter((e) => (e.dept === 'ops' || e.is_agent) && e.room === 'desk')
   const outside = employees.filter((e) => e.room === 'out')
 
   return (
@@ -74,7 +76,7 @@ export default function HQ() {
           <div className="rooms">
             <Room area="dev" label="قاعة البرمجة" en="DEV" people={atDesk('dev')} taskOf={taskOf} sel={sel} onSelect={setSel} />
             <Room area="design" label="قاعة التصميم" en="DESIGN" people={atDesk('design')} taskOf={taskOf} sel={sel} onSelect={setSel} />
-            <Room area="manager" label="مكتب المدير" en="OWNER" people={atDesk('ops')} taskOf={taskOf} sel={sel} onSelect={setSel} />
+            <Room area="manager" label="مكتب المدير" en="OWNER" people={managerDesks} taskOf={taskOf} sel={sel} onSelect={setSel} />
             <Room area="mkt" label="قاعة التسويق" en="MARKETING" people={atDesk('mkt')} taskOf={taskOf} sel={sel} onSelect={setSel} />
             <Room area="meet" label="قاعة الاجتماعات" en="MEETING">
               <div className="meet">

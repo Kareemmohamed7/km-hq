@@ -123,6 +123,9 @@ export function StoreProvider({ children }) {
         return run(() => api.setStatus(token, empId, status, room), 'الموظف اتحرّك')
       },
 
+      // رد على سؤال مستني
+      answerWaiting: (id, answer) => run(() => api.answerWaiting(token, id, answer), 'الرد وصل لانستنكت'),
+
       // مهمة جديدة
       createTask: (task) => run(() => api.createTask(token, task), 'المهمة اتضافت'),
 
@@ -163,9 +166,16 @@ export function StoreProvider({ children }) {
 
   /* ---------------- حسابات مشتقة من البيانات ---------------- */
   const derived = React.useMemo(() => {
-    const employees = data?.employees || []
+    const rawEmployees = data?.employees || []
     const tasks = data?.tasks || []
     const events = data?.events || []
+    const waiting = data?.waiting || []            // أسئلة انستنكت المستنية رد
+    const waitingDone = data?.waiting_done || []   // اللي اتجاوب عليها
+
+    // انستنكت: بيبان "شغال" طول ما فيه مهمة شغّال عليها فعلاً
+    const agentIds = new Set(rawEmployees.filter((e) => e.is_agent).map((e) => e.id))
+    const agentBusy = tasks.some((t) => agentIds.has(t.assignee_id) && (t.status === 'doing' || t.status === 'review'))
+    const employees = rawEmployees.map((e) => (e.is_agent && agentBusy ? { ...e, status: 'working' } : e))
     const byId = Object.fromEntries(employees.map((e) => [e.id, e]))
 
     // المهمة الشغال عليها كل موظف (أول مهمة doing وبعدها review)
@@ -187,7 +197,7 @@ export function StoreProvider({ children }) {
     const colCount = { todo: 0, doing: 0, review: 0, done: 0 }
     for (const t of tasks) colCount[t.status] = (colCount[t.status] || 0) + 1
 
-    return { employees, tasks, events, byId, taskOf, statusCount, colCount }
+    return { employees, tasks, events, byId, taskOf, statusCount, colCount, waiting, waitingDone }
   }, [data])
 
   const value = {

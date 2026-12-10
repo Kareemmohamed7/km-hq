@@ -30,6 +30,7 @@ export const DEPT = {
   design: { label: 'التصميم', en: 'Design' },
   mkt: { label: 'التسويق', en: 'Marketing' },
   ops: { label: 'الإدارة', en: 'Ops' },
+  ai: { label: 'مساعد كريم', en: 'Assistant' },   // انستنكت — مساعد مش شخص
 }
 
 // أولويات المهام
@@ -97,9 +98,9 @@ export function Avatar({ emp, small = false, dot = true, className = '' }) {
   const st = STATUS[emp.status] || STATUS.out
   return (
     <span
-      className={`av ${small ? 'av-sm' : ''} ${className}`}
+      className={`av ${small ? 'av-sm' : ''} ${emp.is_agent ? 'av-agent' : ''} ${className}`}
       style={{ background: emp.color }}
-      title={emp.name_ar}
+      title={emp.is_agent ? `${emp.name_ar} · مساعد كريم` : emp.name_ar}
     >
       {emp.initials}
       {dot && <span className="st" style={{ background: st.color }} />}

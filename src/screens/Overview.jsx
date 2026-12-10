@@ -8,7 +8,7 @@ import { Icon, Avatar, StatusChip, Bar, PriorityTag } from '../ui.jsx'
 import { last7Days, dayKey, sinceText, fmtDate, dueText, isLate } from '../format.js'
 
 export default function Overview({ go }) {
-  const { employees, tasks, events, byId, taskOf, statusCount, colCount } = useStore()
+  const { employees, tasks, events, byId, taskOf, statusCount, colCount, waiting = [] } = useStore()
 
   // شغل آخر 7 أيام: عدد المهام اللي خلصت في كل يوم
   const days = last7Days()
@@ -64,6 +64,19 @@ export default function Overview({ go }) {
           <div className="foot">{open.length} مهمة لسه شغالين عليها</div>
         </div>
       </div>
+
+      {/* تنبيه: فيه أسئلة مستنية ردك من انستنكت */}
+      {waiting.length > 0 && (
+        <button className="card pad askbar" onClick={() => go('inbox')}>
+          <span className="av av-sm av-agent" style={{ background: '#0F172A', color: '#fff' }}>AI</span>
+          <div className="grow" style={{ textAlign: 'start' }}>
+            <div className="nm">{waiting.length} أسئلة مستنية ردك</div>
+            <div className="sm">انستنكت واقف عليها — افتح ورد في ثانية</div>
+          </div>
+          <span className="chip up">رد دلوقتي</span>
+          <Icon name="left" size={16} />
+        </button>
+      )}
 
       {/* ---------- المحتوى ---------- */}
       <div className="cols">
