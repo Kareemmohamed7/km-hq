@@ -8,12 +8,15 @@ import { Avatar, StatusChip, Bar, Icon, PriorityTag, STATUS, STATUS_ORDER, ROOM,
 import { fmtTime, dueText, isLate } from '../format.js'
 
 export default function EmployeeCard({ empId, onNewTask }) {
-  const { byId, taskOf, tasks, me, isOwner, actions, busy } = useStore()
+  const { byId, taskOf, tasks, me, isOwner, actions, busy, waiting } = useStore()
   const emp = byId[empId]
   if (!emp) return null
 
-  // مين يقدر يغيّر: الأدمن لأي حد، والموظف لنفسه بس
-  const canEdit = isOwner || me?.id === emp.id
+  // انستنكت: حالته ومكانه بيتحددوا من مهامه، مش بأزرار
+  const isAgent = !!emp.is_agent
+
+  // مين يقدر يغيّر: الأدمن لأي حد، والموظف لنفسه بس — وانستنكت محدش يغيّره
+  const canEdit = !isAgent && (isOwner || me?.id === emp.id)
 
   // مهام الموظف المفتوحة
   const myTasks = tasks.filter((t) => t.assignee_id === emp.id && t.status !== 'done')
@@ -34,7 +37,9 @@ export default function EmployeeCard({ empId, onNewTask }) {
 
       {/* الحالة: 4 أزرار */}
       <div style={{ marginTop: 14 }}>
-        <div className="mini" style={{ marginBottom: 8 }}>حالته دلوقتي</div>
+        <div className="mini" style={{ marginBottom: 8 }}>
+          حالته دلوقتي {isAgent && <span style={{ opacity: .7 }}>· بتتحدد من مهامه لوحده</span>}
+        </div>
         <div className="movegrid">
           {STATUS_ORDER.map((s) => (
             <button
@@ -52,7 +57,9 @@ export default function EmployeeCard({ empId, onNewTask }) {
 
       {/* المكان */}
       <div style={{ marginTop: 12 }}>
-        <div className="mini" style={{ marginBottom: 8 }}>حرّكه فين؟</div>
+        <div className="mini" style={{ marginBottom: 8 }}>
+          حرّكه فين؟ {isAgent && <span style={{ opacity: .7 }}>· مكانه ثابت في مكتب المدير</span>}
+        </div>
         <div className="movegrid">
           {ROOM_ORDER.map((r) => (
             <button
@@ -92,10 +99,18 @@ export default function EmployeeCard({ empId, onNewTask }) {
           <div className="k">مكانه دلوقتي</div>
           <div className="v" style={{ fontSize: 12.5 }}>{ROOM[emp.room].label}</div>
         </div>
-        <div className="stat">
-          <div className="k">دخل المكتب</div>
-          <div className="v">{emp.checkin_at ? fmtTime(emp.checkin_at) : '—'}</div>
-        </div>
+        {/* انستنكت مالوش "دخل المكتب"؛ الأنسب: الأسئلة اللي مستنية رد كريم */}
+        {isAgent ? (
+          <div className="stat">
+            <div className="k">أسئلة مستنية ردك</div>
+            <div className="v">{waiting.length}</div>
+          </div>
+        ) : (
+          <div className="stat">
+            <div className="k">دخل المكتب</div>
+            <div className="v">{emp.checkin_at ? fmtTime(emp.checkin_at) : '—'}</div>
+          </div>
+        )}
         <div className="stat">
           <div className="k">مهام مفتوحة</div>
           <div className="v">{myTasks.length}</div>
@@ -112,7 +127,8 @@ export default function EmployeeCard({ empId, onNewTask }) {
         </div>
       )}
 
-      {!canEdit && <div className="hint">تقدر تغيّر حالتك أنت بس. لو محتاج حاجة كلّم كريم.</div>}
+      {isAgent && <div className="hint">انستنكت بيبان "شغال" طول ما فيه مهمة مفتوحة، وبيقعد في مكتب المدير جانب كريم — مفيش تحكم يدوي.</div>}
+      {!canEdit && !isAgent && <div className="hint">تقدر تغيّر حالتك أنت بس. لو محتاج حاجة كلّم كريم.</div>}
     </div>
   )
 }

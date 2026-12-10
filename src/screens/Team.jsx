@@ -178,7 +178,8 @@ export default function Team() {
                       </div>
                     </td>
                     <td>
-                      {isOwner ? (
+                      {/* انستنكت مساعد مش موظف: مالوش إيميل ولا كلمة سر */}
+                      {isOwner && !e.is_agent ? (
                         <button
                           className="mv" style={{ width: 'auto', padding: '0 9px', gap: 5, display: 'inline-flex', alignItems: 'center' }}
                           onClick={() => newPassword(e)}
