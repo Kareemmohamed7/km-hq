@@ -116,15 +116,15 @@ h1{font-family:'Noto Kufi Arabic';font-size:21px;font-weight:700;letter-spacing:
 .chart .b b{font-size:10px;color:#475569}
 
 /* ---------- مخطط المقر (المقر الافتراضي) ---------- */
-.plan{position:relative;border-radius:18px;border:1px solid #E7EBF3;padding:16px;
+.plan{min-height:430px;position:relative;border-radius:18px;border:1px solid #E7EBF3;padding:16px;
 background:linear-gradient(#EEF1F7 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#EEF1F7 1px,transparent 1px) 0 0/34px 34px,#FBFCFE;height:100%}
-.rooms{display:grid;grid-template-columns:1.35fr 1fr 1fr .95fr;grid-template-rows:1fr 1fr;
+.rooms{display:grid;grid-template-columns:1.35fr 1fr 1fr .95fr;grid-template-rows:repeat(2,minmax(200px,auto));
 grid-template-areas:"dev design design manager" "mkt mkt meet break";gap:12px;height:100%}
 .room{position:relative;background:rgba(255,255,255,.92);border:1.5px solid #E3E8F1;border-radius:15px;padding:16px 10px 10px;display:flex;flex-direction:column;justify-content:center}
 .room-label{position:absolute;top:-10px;inset-inline-start:14px;background:#fff;border:1px solid #E3E8F1;border-radius:999px;padding:2px 10px;font-size:10.5px;color:#4B5563;font-weight:700;display:flex;gap:5px;align-items:center}
 .room-label em{font-style:normal;color:#98A2B3;font-size:9px;font-weight:500;direction:ltr}
 .desks{display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center}
-.desk{width:116px;background:#fff;border:1px solid #E8ECF4;border-radius:13px;padding:11px 7px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 6px -3px rgba(15,23,42,.18);transition:transform .15s,box-shadow .15s}
+.desk{width:106px;background:#fff;border:1px solid #E8ECF4;border-radius:13px;padding:11px 7px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 6px -3px rgba(15,23,42,.18);transition:transform .15s,box-shadow .15s}
 .desk:hover{transform:translateY(-2px)}
 .desk .nm{font-size:11px;font-weight:700;text-align:center;line-height:1.2}
 .desk .tk{font-size:9px;color:#64748B;background:#F4F6FB;border-radius:6px;padding:2px 6px;max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
