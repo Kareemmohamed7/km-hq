@@ -302,7 +302,7 @@ grid-template-areas:"dev design design manager" "mkt mkt meet break";gap:12px;he
    انستنكت (عضو الفريق) + شاشة "منتظر ردك"
    ========================================================================== */
 /* أفاتار انستنكت: داكن بحلقة سماوية عشان يبان إنه مساعد مش شخص */
-.av-agent{box-shadow:0 0 0 2px #22D3EE, 0 6px 14px -8px #0F172A;letter-spacing:-.3px}
+.av-agent{background:#0F172A;color:#fff;box-shadow:0 0 0 2px #22D3EE, 0 6px 14px -8px #0F172A;letter-spacing:-.3px}
 
 /* شريط تنبيه الأسئلة في نظرة عامة */
 .askbar{display:flex;align-items:center;gap:12px;width:100%;border:1px solid #C7D2FE;

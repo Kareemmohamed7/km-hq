@@ -30,7 +30,7 @@ export const DEPT = {
   design: { label: 'التصميم', en: 'Design' },
   mkt: { label: 'التسويق', en: 'Marketing' },
   ops: { label: 'الإدارة', en: 'Ops' },
-  ai: { label: 'مساعد كريم', en: 'Assistant' },   // انستنكت — مساعد مش شخص
+  ai: { label: 'ذكاء اصطناعي', en: 'AI' },   // انستنكت — مساعد مش شخص
 }
 
 // أولويات المهام

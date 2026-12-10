@@ -146,7 +146,8 @@ export default function Team() {
                         <div>
                           <div className="nm">
                             {e.name_ar}
-                            {e.is_agent && <span className="chip n" style={{ marginInlineStart: 6, fontSize: 9 }}>مساعد كريم</span>}
+                            {/* انستنكت: شيب صغير يوضح إنه مساعد مش موظف */}
+                            {e.is_agent && <span className="chip n" style={{ marginInlineStart: 6, fontSize: 9 }}>AI</span>}
                           </div>
                           <div className="mini">{e.role_ar} · {DEPT[e.dept]?.label}</div>
                         </div>

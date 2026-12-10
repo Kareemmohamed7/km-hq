@@ -166,7 +166,7 @@ end $$;
 
 -- (ب) إنشاء مهمة لانستنكت أو تحديثها (بالمعرّف أو بالعنوان)
 create or replace function public.km_agent_task(
-  p_key text, p_title text, p_status text default 'doing', p_progress int default null,
+  p_key text, p_title text default null, p_status text default 'doing', p_progress int default null,
   p_project text default 'داخلي', p_priority text default 'med', p_task_id uuid default null
 ) returns json
 language plpgsql security definer set search_path = kmhq, public as $$
